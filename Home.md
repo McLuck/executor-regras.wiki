@@ -10,24 +10,24 @@ O foco é permitir que as regras de negócios sejam validadas e criadas mais fac
 Caso seja mais interessante definir as regras programaticamente, o Builder de regras e condições permite suas definições de forma mais "natural" para facilitar o desenvolvimento e manutenção das regras.
 
 Exemplo:
-`
+
 		Condicao condicao = Condicao.iniciarCriacaoParaAtributo("nome")
 				.igual("Lucas Israel").ou("idade").maiorIgual(18).voltar()
 				.e("qtdFilhos").igual(1).e("mulher").diferente("Maria")
 				.e("mulher").igual("Karen").concluir();
 
-`
+
 
 A linguagem mais natural facilita a leitura e elimina a necessidade do programador pensar em lógicas da sintaxe possibilitando o foco na regra que está sendo validada na condição.
 
 A saída da condição criada acima:
-`
+
 		String expectativaNarrativa = "atributo nome deve ser IGUAL a [Lucas Israel] "
 				+ "AND ( atributo qtdFilhos deve ser IGUAL a [1] "
 				+ "AND ( atributo mulher deve ser DIFERENTE a [Maria] "
 				+ "AND ( atributo mulher deve ser IGUAL a [Karen] ) ) ) "
 				+ "OR ( atributo idade deve ser MAIORIGUAL a [18] )";
-`
+
 
 As regras, por si só não se validam. Apenas possuem seus conjuntos de condições que precisam ser atendidas.
 
@@ -35,7 +35,7 @@ A validação das condições definidas para as regras é realizada utilizando o
 ![Classe do pattern Specification](https://raw.githubusercontent.com/McLuck/executor-regras/master/modelagem/Specification-Class.png)
 
 E o desenvolvedor utiliza de forma muito simples o pattern para validar se a regra é satisfeita:
-`
+
 
 		Condicao condicao = Condicao.iniciarCriacaoParaAtributo("nome")
 				.igual("Lucas Israel").e("idade").maiorIgual(18)
@@ -46,5 +46,5 @@ E o desenvolvedor utiliza de forma muito simples o pattern para validar se a reg
 		CondicaoSpecification specification = new CondicaoSpecification(condicao);
 	
 		boolean satisfied = specification.isSatisfiedBy(pessoaFisica);
-`
+
 
